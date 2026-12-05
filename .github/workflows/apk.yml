@@ -1,0 +1,77 @@
+# Pravi Glas.apk i objavljuje ga na stranici Releases.
+# Pokreće se sam posle svakog otpremanja, ili ručno: Actions → Napravi APK → Run workflow.
+name: Napravi APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Proveri tajne (ključ za potpisivanje)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          for v in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!v}" ]; then echo "::error::Nedostaje $v u Settings → Secrets and variables → Actions (README.md, korak 3)"; exit 1; fi
+          done
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Instaliraj Capacitor
+        run: npm install --no-audit --no-fund
+
+      - name: Napravi Android projekat
+        run: |
+          node scripts/android.test.mjs
+          npx cap add android
+          node scripts/android.mjs
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+
+      - name: Napravi i potpiši APK
+        working-directory: android
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/glas.jks"
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="$RUNNER_TEMP/glas.jks" \
+            -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
+          cp app/build/outputs/apk/release/app-release.apk ../Glas.apk
+          rm -f "$RUNNER_TEMP/glas.jks"
+
+      - name: Objavi na Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Glas 1.0.${{ github.run_number }}
+          make_latest: true
+          files: Glas.apk
+          body: |
+            Preuzmi **Glas.apk** ispod i otvori ga na telefonu (dozvoli instaliranje iz ovog izvora kad pita).
+            Ako već imaš Glas aplikaciju, ova verzija se instalira preko nje.
