@@ -1,0 +1,13 @@
+{
+  "appId": "rs.glas.app",
+  "appName": "Glas",
+  "webDir": "www",
+  "backgroundColor": "#0c0e12",
+  "server": {
+    "url": "https://cevupfc.github.io/forum/",
+    "errorPath": "index.html"
+  },
+  "plugins": {
+    "SystemBars": { "style": "DARK" }
+  }
+}
