@@ -57,11 +57,7 @@ jobs:
         run: |
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/glas.jks"
           chmod +x gradlew
-          ./gradlew assembleRelease bundleRelease --no-daemon\
-          -Pandroid.injected.signing.store.file="$RUNNER_TEMP/glas.jks" \
-            -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
-            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
-            -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
+          ./gradlew assembleRelease bundleRelease --no-daemon -Pandroid.injected.signing.store.file="$RUNNER_TEMP/glas.jks" -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" -Pandroid.injected.signing.key.alias="$KEY_ALIAS" -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
           cp app/build/outputs/apk/release/app-release.apk ../Glas.apk
           cp app/build/outputs/bundle/release/app-release.aab ../Glas.aab
           rm -f "$RUNNER_TEMP/glas.jks"
