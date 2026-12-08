@@ -37,6 +37,9 @@ edit("src/main/AndroidManifest.xml", (s) => {
   if (!s.includes("</application>")) die("AndroidManifest.xml nema </application>");
   if (!s.includes("android.permission.POST_NOTIFICATIONS"))
     s = s.replace("</manifest>", '    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n</manifest>');
+  // vibracija na dodir (navigator.vibrate u WebView-u traži ovu dozvolu)
+  if (!s.includes("android.permission.VIBRATE"))
+    s = s.replace("</manifest>", '    <uses-permission android:name="android.permission.VIBRATE" />\n</manifest>');
   if (!s.includes("default_notification_icon"))
     s = s.replace("</application>", `        <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat_glas" />
         <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="glas" />

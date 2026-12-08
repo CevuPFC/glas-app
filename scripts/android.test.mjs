@@ -15,7 +15,7 @@ run(); run(); // dvaput: ne sme ništa da duplira
 const r = (f) => fs.readFileSync(path.join(t, "android/app", f), "utf8");
 const m = r("src/main/AndroidManifest.xml"), g = r("build.gradle"), st = r("src/main/res/values/styles.xml");
 assert.equal(m.match(/default_notification_icon/g).length, 1); assert.equal(m.match(/POST_NOTIFICATIONS/g).length, 1);
-assert.match(m, /POST_NOTIFICATIONS" \/>\n<\/manifest>/);
+assert.match(m, /VIBRATE" \/>\n<\/manifest>/); assert.equal(m.match(/VIBRATE/g).length, 1);
 assert.match(g, /versionCode 7\b/); assert.match(g, /versionName "1\.0\.7"/);
 assert.equal(st.match(/statusBarColor/g).length, 1); assert.equal(st.match(/windowSplashScreenBackground/g).length, 1);
 assert.ok(!fs.existsSync(path.join(t, "android/app/src/main/res/drawable/splash.png")));
