@@ -4,10 +4,17 @@
   "webDir": "www",
   "backgroundColor": "#0c0e12",
   "server": {
-    "url": "https://cevupfc.github.io/forum/",
-    "errorPath": "index.html"
+    "url": "https://glasforum.com/",
+    "errorPath": "index.html",
+    "allowNavigation": [
+      "glasforum.com",
+      "www.glasforum.com",
+      "cevupfc.github.io"
+    ]
   },
   "plugins": {
-    "SystemBars": { "style": "DARK" }
+    "SystemBars": {
+      "style": "DARK"
+    }
   }
 }

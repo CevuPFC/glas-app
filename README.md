@@ -1,6 +1,6 @@
 # Glas – Android aplikacija
 
-Prava Android aplikacija za Glas (Capacitor 8). Aplikacija učitava sajt **https://cevupfc.github.io/forum/** uživo,
+Prava Android aplikacija za Glas (Capacitor 8). Aplikacija učitava sajt **https://glasforum.com/** uživo,
 pa se sve izmene na forumu odmah vide i u aplikaciji. Novi APK treba samo kad se menja nešto u ovom repo-u.
 
 Šta aplikacija dodaje u odnosu na sajt:
