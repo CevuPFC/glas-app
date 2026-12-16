@@ -43,6 +43,9 @@ edit("src/main/AndroidManifest.xml", (s) => {
   // kamera za dugme „Slikaj“ u četu (input sa capture traži ovu dozvolu); required=false da aplikacija radi i bez kamere
   if (!s.includes("android.permission.CAMERA"))
     s = s.replace("</manifest>", '    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n</manifest>');
+  // mikrofon za glasovne poruke u četu (getUserMedia u WebView-u traži ovu dozvolu)
+  if (!s.includes("android.permission.RECORD_AUDIO"))
+    s = s.replace("</manifest>", '    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n</manifest>');
   if (!s.includes("default_notification_icon"))
     s = s.replace("</application>", `        <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat_glas" />
         <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="glas" />
